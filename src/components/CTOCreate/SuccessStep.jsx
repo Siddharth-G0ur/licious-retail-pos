@@ -7,8 +7,10 @@ export default function SuccessStep() {
   const { phone, cart, close, pendingOrderId, orderType, selectedAddress, deliveryMethod, manualEta } = useCreateFlowStore();
   const showToast = useCTOStore(s => s.showToast);
   const t = calcTotals(cart);
-  const isInStore = orderType === 'instore';
+  const isRemote2 = orderType === 'remote2';
+  // Remote Order 1 uses the microsite link; Remote Order 2 uses a simulated Razorpay URL
   const payLink = pendingOrderId ? `${window.location.origin}/pay/${pendingOrderId}` : null;
+  const rzpLink = pendingOrderId ? `https://rzp.io/rzp/${pendingOrderId}` : null;
 
   const [waSent, setWaSent] = useState(false);
 
@@ -17,7 +19,7 @@ export default function SuccessStep() {
     showToast('Payment link sent via WhatsApp');
   }
 
-  if (isInStore) {
+  if (isRemote2) {
     return (
       <div className="ctoc-success-page">
         <div className="ctoc-success-card" style={{ maxWidth: 600 }}>
@@ -51,6 +53,12 @@ export default function SuccessStep() {
                 {deliveryMethod === 'shiprocket' ? 'Shiprocket — booking confirmed' : `Manual Delivery · ETA ${manualEta}`}
               </span>
             </div>
+          </div>
+
+          {/* Payment link preview */}
+          <div className="ctoc-rzp-link-box">
+            <span className="ctoc-rzp-link-label">Payment link</span>
+            <span className="ctoc-rzp-link-url">{rzpLink}</span>
           </div>
 
           {/* WhatsApp send */}

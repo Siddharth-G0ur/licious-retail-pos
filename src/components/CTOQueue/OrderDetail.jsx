@@ -1,9 +1,20 @@
 import StatusBadge from '../shared/StatusBadge';
 import StatusStepper from './StatusStepper';
 import useCTOStore from '../../store/ctoStore';
+import useCallStore from '../../store/callStore';
+import useNavStore from '../../store/navStore';
 
 export default function OrderDetail({ order }) {
   const { advanceStatus, openModal, retrySR, showToast } = useCTOStore();
+  const startCall = useCallStore(s => s.startCall);
+  const setView = useNavStore(s => s.setView);
+
+  function callCustomer() {
+    const phone = order.fullPhone;
+    const name = order.fullPhone; // use phone as name since we don't store customer name on order
+    startCall(phone, `Customer ${order.phone}`, null);
+    setView('calls');
+  }
   const hasFail = order.sr?.status === 'failed';
   const isUnpaid = ['Link Sent', 'Link Opened', 'Payment Pending'].includes(order.status);
 
@@ -33,11 +44,12 @@ export default function OrderDetail({ order }) {
           <div className="cto-det-title">{order.id}</div>
           <div className="cto-det-sub">{order.fullPhone} · {order.timeAgo}</div>
         </div>
-        <div>
-          <div style={{ textAlign: 'right', marginBottom: 4 }}>
-            <StatusBadge status={order.status} />
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+          <StatusBadge status={order.status} />
           <div className="cto-det-value">₹{order.value.toLocaleString('en-IN')}</div>
+          <button className="btn-call-customer" onClick={callCustomer}>
+            Call Customer
+          </button>
         </div>
       </div>
 

@@ -167,6 +167,7 @@ const useCreateFlowStore = create((set, get) => ({
         total: t.total,
         address: null,
         sr: null,
+        orderType: 'remote1',
       };
       ctoStore.addOrder(newOrder);
       set({ isGenerating: false, step: 4, pendingOrderId: oid, countdownSecs: 900 });
@@ -205,6 +206,7 @@ const useCreateFlowStore = create((set, get) => ({
           ? `${selectedAddress.line1}, ${selectedAddress.line2}`
           : null,
         sr,
+        orderType: 'remote2',
       };
       ctoStore.addOrder(newOrder);
       set({ isGenerating: false, step: 5, pendingOrderId: oid });

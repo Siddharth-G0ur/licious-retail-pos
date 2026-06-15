@@ -51,6 +51,21 @@ export default function CustomerMicrosite() {
     );
   }
 
+  // Remote Order 2 — no microsite; payment is handled via direct Razorpay link
+  if (order.orderType === 'remote2') {
+    return (
+      <div className="ms-root">
+        <div className="ms-shell" style={{ alignItems: 'center', justifyContent: 'center', gap: 16, textAlign: 'center', padding: 32 }}>
+          <img src="/icons/LiciousLogo.svg" style={{ height: 22 }} alt="Licious" />
+          <div style={{ fontSize: 17, fontWeight: 700, color: '#111', marginTop: 8 }}>Payment link sent</div>
+          <div style={{ fontSize: 14, color: '#999', maxWidth: 260 }}>
+            Your payment link has been sent via WhatsApp. Please use that link to complete your payment.
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const effectiveScreen = order.status === 'Delivered' ? 'delivered' : screen;
   const showSimulator = ['payment-success', 'checkout'].includes(effectiveScreen);
   const orderValue = `${order.items.length} item${order.items.length > 1 ? 's' : ''} · ₹${order.total.toLocaleString('en-IN')}`;

@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import useCreateFlowStore from '../../store/createFlowStore';
+import useNavStore from '../../store/navStore';
 
 export default function GridMenu() {
   const [open, setOpen] = useState(false);
   const closeCreateFlow = useCreateFlowStore(s => s.close);
+  const setView = useNavStore(s => s.setView);
   const wrapRef = useRef(null);
 
   useEffect(() => {
@@ -14,9 +16,18 @@ export default function GridMenu() {
     return () => document.removeEventListener('click', handleClick);
   }, []);
 
-  function goToOrderHistory() {
+  const openCreateFlow = useCreateFlowStore(s => s.open);
+
+  function goToCTOOrders() {
     setOpen(false);
-    closeCreateFlow(); // closes create flow overlay → reveals CTO queue behind it
+    setView('cto');
+    closeCreateFlow();
+  }
+
+  function goToOutboundCalls() {
+    setOpen(false);
+    closeCreateFlow();
+    setView('calls');
   }
 
   return (
@@ -26,11 +37,19 @@ export default function GridMenu() {
       </button>
       {open && (
         <div className="grid-menu-dropdown">
+          <button className="grid-menu-item" onClick={goToCTOOrders}>
+            <img src="/icons/OrderListIcon.svg" className="grid-menu-icon" style={{ width: 28, height: 28 }} alt="" />
+            CTO Orders
+          </button>
+          <button className="grid-menu-item" onClick={goToOutboundCalls}>
+            <img src="/icons/PhoneIcon.svg" className="grid-menu-icon" style={{ width: 28, height: 28 }} alt="" />
+            Outbound Calls
+          </button>
           <button className="grid-menu-item" onClick={() => setOpen(false)}>
             <img src="/icons/InventoryPageIcon.svg" className="grid-menu-icon" style={{ width: 28, height: 28 }} alt="" />
             Inventory
           </button>
-          <button className="grid-menu-item" onClick={goToOrderHistory}>
+          <button className="grid-menu-item" onClick={() => setOpen(false)}>
             <img src="/icons/OrderHistoryIcon.svg" className="grid-menu-icon" style={{ width: 28, height: 28 }} alt="" />
             Order History
           </button>
